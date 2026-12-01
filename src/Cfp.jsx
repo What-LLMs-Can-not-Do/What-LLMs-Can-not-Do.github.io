@@ -4,7 +4,7 @@ const TIMELINE = [
   { label: "Paper submission deadline", date: "February 15, 2027" },
   { label: "Notification of acceptance", date: "March 5, 2027" },
   { label: "Camera-ready paper due", date: "March 12, 2027" },
-  { label: "Workshop", date: "Full day, one of May 13–14, 2027" },
+  { label: "Workshop", date: "Full day, one of May 13-14, 2027" },
 ];
 
 export default function Cfp() {
@@ -14,7 +14,7 @@ export default function Cfp() {
         Call for Papers
       </h1>
       <p className="mt-2 text-base font-medium text-slate-800 sm:text-lg">
-        WLCD 2027 – The First Workshop on What LLMs Can(not) Do
+        WLCD 2027: The First Workshop on What LLMs Can(not) Do
       </p>
 
       <div className="mt-6 space-y-4 text-sm leading-relaxed text-slate-600">
@@ -110,7 +110,7 @@ export default function Cfp() {
             format, following instructions from the template.
           </p>
           <p>
-            Update papers are 2–4-page papers that update the findings of older
+            Update papers are 2-4-page papers that update the findings of older
             works with newer models. Have you tried to replicate existing
             evaluations with SOTA models and found that newer LLMs perform
             better, similarly, or even worse than previously tested models? This

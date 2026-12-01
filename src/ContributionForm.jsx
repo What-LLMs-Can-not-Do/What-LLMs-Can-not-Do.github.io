@@ -1059,7 +1059,7 @@ export default function ContributionForm({
           label="Summary"
           hint={
             <>
-              1–2 sentences (120–200) characters including:
+              1-2 sentences (120-200) characters including:
               <ul className="mt-1 list-disc space-y-0.5 pl-4">
                 <li>
                   Brief benchmark description (e.g., exam-style expert-crafted medical questions)
