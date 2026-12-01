@@ -70,7 +70,7 @@ export default function Home() {
           interested.
         </p>
         <p className="mt-6 text-sm leading-relaxed text-slate-600">
-          We&apos;ve been accepted as a workshop for COLING 2027! See our{" "}
+          We&apos;ve been accepted as a workshop for COLING 2027 (May 13-14)! See our{" "}
           <Link
             to="/cfp"
             className="font-medium text-slate-800 underline hover:text-slate-950"
