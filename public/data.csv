@@ -972,3 +972,21 @@ the evaluation across multiple languages, and
 find that the LLM performance drops further in
 lower-resource languages (Dutch, French, and
 Spanish) compared to English.","Human baseline from real Board Game Arena game logs (~1,000 concepts per language)."
+Reasoning,,"Text, Bias, Logic, Reasoning, Open-ended, Biology, Math, Science, Summarization",ProofTeller: Exposing recency bias in LLM reasoning and its side effects on communication,CC BY-NC-ND 4.0,English,"GPT-4.1-mini, GPT-4o-mini, Llama-3.1-8B, Llama-3.3-70B-Instruct, SmolLM3-3B, Mistral-3.2-24B, Magistral-24B, Qwen3-8B-Think, Qwen3-32B-Thinking",2025,https://aclanthology.org/2025.ijcnlp-long.80,https://github.com/mayankjobanputra/ProofTeller,,"150-proof benchmark across Biology, Drones, and Recipes testing if LLMs explain formal proofs. Closed and open-weight LLMs show recency bias and produce worse explanations than humans",,yes,Humans,Humans,Humans,"Input: A verified symbolic proof (JSON) from the Drone domain concluding ""warninglvl(d,5)@[0,0]"", tracing through:
+- warninglvl(d,5)@[0,0] <- warninglvl(d,5)@[-2,0] (inclusion)
+- warninglvl(d,5)@[-2,0] <- warning(d)@[-2,0]
+- warning(d)@[-2,0] <- warningofdronedamage(d)@[-2,0]
+- warningofdronedamage(d)@[-2,0] <- rotordamage(d,p1)@[-2,+inf), riskofphysicaldamage(d)@[-2,0]
+- rotordamage(d,p1)@[-2,+inf) <- haspart(d,p1), drone(d), damage(p1), rotor(p1) ...
+
+Tasks:
+1. Identify the key proof steps leading to the conclusion.
+2. Summarize the overall reasoning faithfully.
+3. Write a concise natural-language message for the target user (<20 words).
+
+Human Reference (Task 3):
+""Warning! Propeller p1 has detached and drone d is unbalanced!""
+
+Model Failure Examples:
+- Task 1 (GPT-4o-mini & others): Picks shallow, non-informative steps right next to the final conclusion (""warninglvl(d,5)@[0,0] <- warninglvl(d,5)@[-2,0]"") instead of the root causes (rotor damage and imbalance).
+- Task 3 (SmolLM3-3B): ""The drone 'd' was flagged as warning of drone damage due to 'warningofdronedamage(d)', which triggered a warning level 5 due to 'warning(d)'"" (too long, leaks formal predicates, omits the actual cause).","Large language models (LLMs) are increasingly applied in domains that demand reliable and interpretable reasoning. While formal methods can generate provably correct proofs, these proofs are often inaccessible to non-expert users. This raises a natural question: can LLMs, when given a verified proof, faithfully interpret its reasoning and communicate it clearly? We introduce ProofTeller, a benchmark that evaluates this ability across three tasks: (1) identifying key proof steps, (2) summarizing the reasoning, and (3) explaining the result in concise natural language. The benchmark covers three domains: Biology, Drones, and Recipes, representing scientific, safety-critical, and everyday reasoning scenarios. We find a consistent near-conclusion bias: LLMs tend to focus on steps closest to the final proof conclusion rather than on the most informative ones. A targeted human study confirms that explanations based on such steps are rated less appropriate for end users. These findings indicate that even when reasoning is provided, current LLMs face challenges in communicating key information in a useful manner, highlighting the need for LLMs that can communicate important details reliably.","Two graduate student annotators created reference annotations across 150 verified proofs (50 each in Biology, Drones, Recipes) for key-step selection, summarization of these proofs, and 1 liner user-facing actionable message, followed by a human evaluation study. Humans select informative steps across the proof graph (mean normalized depth ~0.4), whereas all 9 LLMs exhibit a near-conclusion bias that produces less helpful explanations."
